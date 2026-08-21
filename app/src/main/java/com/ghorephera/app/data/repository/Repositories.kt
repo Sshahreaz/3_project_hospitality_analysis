@@ -18,6 +18,7 @@ interface FlightRepository {
     fun observeOffers(): Flow<List<FlightOffer>>
     fun observeCheapest(): Flow<FlightOffer?>
     fun observePriceHistory(): Flow<List<PricePoint>>
+    fun loadSeedMeta(): com.ghorephera.app.data.model.FlightSeedMeta
     suspend fun refresh(): Result<Unit>
 }
 
@@ -30,6 +31,7 @@ class LocalFlightRepository @Inject constructor(
     override fun observeOffers() = flightDao.observeAll()
     override fun observeCheapest() = flightDao.observeCheapest()
     override fun observePriceHistory() = pricePointDao.observeAll()
+    override fun loadSeedMeta() = seedRepository.loadFlightSeedMeta()
     override suspend fun refresh() = runCatching { seedRepository.reloadFlightsFromSeed() }
 }
 
@@ -47,7 +49,7 @@ class GiftRepository @Inject constructor(
     suspend fun insertGift(gift: Gift) = giftDao.insert(gift)
     suspend fun updateGift(gift: Gift) = giftDao.update(gift)
     suspend fun deleteGift(gift: Gift) = giftDao.delete(gift)
-    suspend fun insertPerson(person: Person) = personDao.insert(person)
+    suspend fun insertPerson(person: Person): Long = personDao.insert(person)
     suspend fun updatePerson(person: Person) = personDao.update(person)
     suspend fun deletePerson(person: Person) = personDao.delete(person)
 }

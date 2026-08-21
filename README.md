@@ -5,20 +5,15 @@ Personal trip-home companion for a Bangladeshi expat flying to Dhaka on the 25th
 **Stack:** Kotlin · Jetpack Compose (Material 3) · Room · DataStore · Hilt · Navigation Compose  
 **Target:** Samsung Galaxy S24 Ultra (Android 14)
 
-## Phase 1 (this PR)
+## Features
 
-- Gradle Kotlin DSL + version catalog (`gradle/libs.versions.toml`)
-- Dark theme tokens, Instrument Serif / DM Sans / DM Mono
-- Navigation shell with text+dot bottom bar
-- **Countdown** screen (live second ticker, Ramadan grid via `HijrahChronology`, gift/budget stats, best-fare banner)
-- Settings (DataStore) — long-press hero or gear icon
-- Room seed for gifts/souvenirs/flights (Flights/Gifts/Souvenirs tabs are placeholders until the next pass)
+1. **Countdown** — live second ticker, Hijri Ramadan grid, gift/budget stats, best-fare banner  
+2. **Flights** — seeded offers, nearby dates, sort pills, expand-to-book (Custom Tabs), price-alert + sparkline + WorkManager  
+3. **Gifts** — per-person accordion, checkboxes (haptic), budget bar, add idea/person sheets, swipe-to-delete + undo  
+4. **Souvenirs** — weight vs baggage allowance, packed checkboxes, add sheet, swipe-to-delete + undo  
+5. **Settings** — departure, airports, Hijri label, maghrib, budget, FX rate, baggage (DataStore)
 
-## Build in Android Studio
-
-1. Open this folder as an Android Studio project.
-2. Let Gradle sync (AGP 8.5 / Kotlin 2.0).
-3. Run on a device/emulator API 26+, or:
+## Build
 
 ```bash
 ./gradlew assembleDebug
@@ -26,26 +21,11 @@ Personal trip-home companion for a Bangladeshi expat flying to Dhaka on the 25th
 
 APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-## Sideload on Galaxy S24 Ultra
+## Sideload (Galaxy S24 Ultra)
 
 ```bash
 adb devices
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Enable **Developer options → USB debugging** first.
-
-## Defaults
-
-| Setting | Value |
-|---------|-------|
-| Departure | 2027-03-04 02:15 local |
-| Route | JFK → DAC |
-| Maghrib | 18:20 |
-| Gift budget | $900 |
-| USD→BDT | 122 |
-| Baggage | 46 kg |
-
-## Please build now
-
-Sync + **Run** (or `./gradlew assembleDebug`) and paste any Android Studio / Gradle errors back here before we move on to Flights.
+Defaults: **2027-03-04 02:15** · **JFK → DAC** · maghrib **18:20** · budget **$900** · **122 BDT** · **46 kg**

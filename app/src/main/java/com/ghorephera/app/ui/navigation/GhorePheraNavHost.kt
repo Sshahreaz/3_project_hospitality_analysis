@@ -12,10 +12,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.ghorephera.app.ui.components.ComingSoonScreen
 import com.ghorephera.app.ui.components.GpBottomBar
 import com.ghorephera.app.ui.countdown.CountdownScreen
+import com.ghorephera.app.ui.flights.FlightsScreen
+import com.ghorephera.app.ui.gifts.GiftsScreen
 import com.ghorephera.app.ui.settings.SettingsScreen
+import com.ghorephera.app.ui.souvenirs.SouvenirsScreen
 
 @Composable
 fun GhorePheraNavHost() {
@@ -42,15 +44,9 @@ fun GhorePheraNavHost() {
                     }
                 )
             }
-            composable(Destinations.Flights.route) {
-                ComingSoonScreen("Flights", "Coming next — seeded offers ready in Room.")
-            }
-            composable(Destinations.Gifts.route) {
-                ComingSoonScreen("Gifts", "Coming next — Amma, Abba, Nusrat & Rafi seeded.")
-            }
-            composable(Destinations.Souvenirs.route) {
-                ComingSoonScreen("Souvenirs", "Coming next — weight tracked against 46kg.")
-            }
+            composable(Destinations.Flights.route) { FlightsScreen() }
+            composable(Destinations.Gifts.route) { GiftsScreen() }
+            composable(Destinations.Souvenirs.route) { SouvenirsScreen() }
             composable(Destinations.Settings.route) {
                 SettingsScreen(onBack = { navController.popBackStack() })
             }

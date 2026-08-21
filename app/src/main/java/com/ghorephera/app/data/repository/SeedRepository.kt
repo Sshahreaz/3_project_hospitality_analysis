@@ -3,7 +3,9 @@ package com.ghorephera.app.data.repository
 import android.content.Context
 import com.ghorephera.app.data.local.AppDatabase
 import com.ghorephera.app.data.model.FlightOffer
+import com.ghorephera.app.data.model.FlightSeedMeta
 import com.ghorephera.app.data.model.Gift
+import com.ghorephera.app.data.model.NearbyDate
 import com.ghorephera.app.data.model.Person
 import com.ghorephera.app.data.model.PricePoint
 import com.ghorephera.app.data.model.Souvenir
@@ -53,6 +55,26 @@ class SeedRepository @Inject constructor(
                 baggageKg = s.baggageKg,
                 maghribTime = s.maghribTime
             )
+        )
+    }
+
+    fun loadFlightSeedMeta(): FlightSeedMeta {
+        val root = JSONObject(context.assets.open("flights.json").bufferedReader().use { it.readText() })
+        val route = root.getJSONObject("route")
+        val nearby = root.getJSONArray("nearbyDates")
+        val dates = buildList {
+            for (i in 0 until nearby.length()) {
+                val d = nearby.getJSONObject(i)
+                add(NearbyDate(date = d.getString("date"), priceUsd = d.getDouble("priceUsd")))
+            }
+        }
+        return FlightSeedMeta(
+            origin = route.getString("origin"),
+            destination = route.getString("destination"),
+            departDate = route.getString("departDate"),
+            cabin = route.getString("cabin"),
+            passengers = route.getInt("passengers"),
+            nearbyDates = dates
         )
     }
 
